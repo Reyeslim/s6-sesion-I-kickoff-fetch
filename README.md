@@ -26,6 +26,35 @@ Una **Promesa** es un objeto que representa el **resultado futuro** de una opera
 
 Antes de las promesas (pre-ES2015), JavaScript solo tenía **callbacks** para manejar código asíncrono, lo que creaba el infame **"callback hell"**:
 
+```js
+obtenerUsuario(
+  idUsuario,
+  function (usuario) {
+    obtenerPosts(
+      usuario.id,
+      function (posts) {
+        obtenerComentarios(
+          posts[0].id,
+          function (comentarios) {
+            obtenerAutor(
+              comentarios[0].autor,
+              function (autor) {
+                // ... ya estamos a 4 niveles de indentación
+                // El código se vuelve ilegible y difícil de mantener
+              },
+              manejarError,
+            )
+          },
+          manejarError,
+        )
+      },
+      manejarError,
+    )
+  },
+  manejarError,
+)
+```
+
 ### Estados de una Promesa
 
 Una promesa puede estar en 3 estados:
